@@ -1,0 +1,472 @@
+/* Modern Professional Resume Toolkit CSS for Gradio */
+
+/* Custom Fonts - Fallback to system fonts if not available */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary: #2563EB;
+  --primary-hover: #1E40AF;
+  --accent: #22C55E;
+  --accent-hover: #16A34A;
+  --bg-light: #F3F4F6;
+  --text-dark: #111827;
+  --text-secondary: #4B5563;
+  --card-bg: #FFFFFF;
+  --border: #E5E7EB;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.12);
+  --radius: 16px;
+  --radius-sm: 12px;
+  --radius-xs: 8px;
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+}
+
+/* Root Variables for Gradio */
+.gradio-container {
+  font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background: var(--bg-light) !important;
+}
+
+/* Main Container Styling */
+.gradio-container .gr-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Card Container */
+.gradio-container .gr-box,
+.gradio-container .gr-panel,
+.gradio-container .gr-column,
+.gradio-container .gr-row {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  transition: all 0.3s ease;
+}
+
+.gradio-container .gr-box:hover,
+.gradio-container .gr-panel:hover,
+.gradio-container .gr-column:hover,
+.gradio-container .gr-row:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* Title Styling */
+.gradio-container h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  text-align: center;
+  margin: 0 0 24px 0;
+  letter-spacing: -0.02em;
+}
+
+.gradio-container h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin: 0 0 16px 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+}
+
+.gradio-container h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin: 20px 0 12px 0;
+}
+
+/* Tabs Styling - Modern Pill Style */
+.gradio-container .gr-tablist {
+  display: flex;
+  gap: 8px;
+  background: transparent;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+}
+
+.gradio-container .gr-tab {
+  padding: 12px 20px;
+  border-radius: 9999px;
+  background: #F9FAFB;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gradio-container .gr-tab:hover {
+  background: #EFF6FF;
+  border-color: #BFDBFE;
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.gradio-container .gr-tab[aria-selected="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+/* Buttons Styling - Large, Rounded with Animation */
+.gradio-container .gr-button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  min-height: 48px;
+}
+
+.gradio-container .gr-button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+}
+
+.gradio-container .gr-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+}
+
+.gradio-container .gr-button.secondary {
+  background: #F3F4F6;
+  color: var(--text-dark);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+.gradio-container .gr-button.secondary:hover {
+  background: #E5E7EB;
+  border-color: #D1D5DB;
+}
+
+/* File Upload Styling - Dashed Drop Zones */
+.gradio-container .gr-file input[type="file"] {
+  display: none;
+}
+
+.gradio-container .gr-file .gr-button {
+  border: 2px dashed #CBD5E1;
+  background: #F8FAFC;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.gradio-container .gr-file .gr-button:hover {
+  border-color: var(--primary);
+  background: #EFF6FF;
+  color: var(--primary);
+}
+
+/* Textbox/Input Styling */
+.gradio-container .gr-textbox input,
+.gradio-container .gr-textbox textarea,
+.gradio-container .gr-number input,
+.gradio-container .gr-dropdown select {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 1rem;
+  color: var(--text-dark);
+  background: #FFFFFF;
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.gradio-container .gr-textbox input:focus,
+.gradio-container .gr-textbox textarea:focus,
+.gradio-container .gr-number input:focus,
+.gradio-container .gr-dropdown select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  transform: translateY(-1px);
+}
+
+.gradio-container .gr-textbox label,
+.gradio-container .gr-number label,
+.gradio-container .gr-dropdown label {
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Radio Buttons Styling - Custom Modern Look */
+.gradio-container .gr-radio .gr-radio-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.gradio-container .gr-radio input[type="radio"] {
+  display: none;
+}
+
+.gradio-container .gr-radio label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background: #F9FAFB;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.gradio-container .gr-radio input[type="radio"] + label {
+  position: relative;
+}
+
+.gradio-container .gr-radio input[type="radio"] + label::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: white;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.gradio-container .gr-radio input[type="radio"]:checked + label {
+  background: #EFF6FF;
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+}
+
+.gradio-container .gr-radio input[type="radio"]:checked + label::before {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.gradio-container .gr-radio input[type="radio"]:checked + label::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: white;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Markdown Output Styling */
+.gradio-container .gr-markdown {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 20px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.gradio-container .gr-markdown h1,
+.gradio-container .gr-markdown h2,
+.gradio-container .gr-markdown h3,
+.gradio-container .gr-markdown h4 {
+  color: var(--text-dark);
+  margin-top: 24px;
+  margin-bottom: 12px;
+}
+
+.gradio-container .gr-markdown h2 {
+  border-bottom: 2px solid #E5E7EB;
+  padding-bottom: 8px;
+}
+
+.gradio-container .gr-markdown p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.gradio-container .gr-markdown ul,
+.gradio-container .gr-markdown ol {
+  padding-left: 24px;
+  margin: 12px 0;
+}
+
+.gradio-container .gr-markdown li {
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.gradio-container .gr-markdown li::marker {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.gradio-container .gr-markdown code {
+  background: #F3F4F6;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  color: #111827;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.gradio-container .gr-markdown pre {
+  background: #0F172A;
+  color: #E5E7EB;
+  padding: 16px;
+  border-radius: var(--radius-xs);
+  overflow-x: auto;
+  border: 1px solid #1F2937;
+  margin: 12px 0;
+}
+
+.gradio-container .gr-markdown pre code {
+  background: transparent;
+  padding: 0;
+  border: none;
+  color: #E5E7EB;
+}
+
+.gradio-container .gr-markdown strong {
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+/* Score Badge Styling */
+.gradio-container .gr-markdown .score-badge {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin: 4px 8px 4px 0;
+  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
+}
+
+/* Section Highlight Styling */
+.gradio-container .gr-markdown .section-highlight {
+  background: #EFF6FF;
+  border-left: 4px solid var(--primary);
+  padding: 12px 16px;
+  margin: 12px 0;
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+}
+
+/* Scrollbar Styling - Thin and Minimal */
+.gradio-container ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.gradio-container ::-webkit-scrollbar-track {
+  background: #F3F4F6;
+  border-radius: 4px;
+}
+
+.gradio-container ::-webkit-scrollbar-thumb {
+  background: #D1D5DB;
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+.gradio-container ::-webkit-scrollbar-thumb:hover {
+  background: #9CA3AF;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .gradio-container h1 {
+    font-size: 2rem;
+  }
+
+  .gradio-container .gr-tablist {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .gradio-container .gr-tab {
+    text-align: center;
+  }
+
+  .gradio-container .gr-box,
+  .gradio-container .gr-panel,
+  .gradio-container .gr-column,
+  .gradio-container .gr-row {
+    padding: 16px;
+  }
+
+  .gradio-container .gr-button {
+    width: 100%;
+    padding: 14px 16px;
+  }
+
+  .gradio-container .gr-markdown {
+    padding: 16px;
+  }
+}
+
+/* Focus Management */
+.gradio-container :focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.gradio-container :focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 2px;
+}
+
+/* Accessibility Improvements */
+.gradio-container .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Loading States */
+.gradio-container .gr-loading {
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.gradio-container .gr-loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.8);
+  z-index: 10;
+}
